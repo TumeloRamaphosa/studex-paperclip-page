@@ -10,68 +10,149 @@
     :root {
       --gold: #C9A84C;
       --gold-light: #E8D5A3;
-      --black: #0A0A0A;
-      --black-soft: #111111;
-      --black-card: #141414;
-      --white: #F5F0E8;
-      --gray: #8A8279;
-      --gray-dark: #4A453D;
+      --gold-dim: rgba(201,168,76,0.3);
+      --cream: #FAF8F5;
+      --cream-dark: #F0EDE6;
+      --cream-card: #FFFFFF;
+      --black: #1A1814;
+      --black-soft: #2A2720;
+      --black-card: #FFFFFF;
+      --black-input: #F5F3EF;
+      --text-primary: #1A1814;
+      --text-secondary: #6B6560;
+      --text-muted: #A09A94;
       --accent: #FF4500;
       --success: #22C55E;
       --warning: #F59E0B;
+      --error: #EF4444;
+      --info: #3B82F6;
+      --border: rgba(201,168,76,0.25);
+      --shadow: rgba(26,24,20,0.06);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Cormorant Garamond', serif;
-      background: var(--black);
-      color: var(--white);
+      background: var(--cream);
+      color: var(--text-primary);
       line-height: 1.6;
       overflow-x: hidden;
+      padding-bottom: 60px;
     }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
     /* NAV */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 1000;
-      padding: 20px 40px;
+      padding: 16px 40px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(10,10,10,0.8);
+      background: rgba(250,248,245,0.9);
       backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid var(--border);
     }
-
-    .brand {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 3px;
-      color: var(--gold);
+    .brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 3px; color: var(--gold); cursor: pointer; }
+    .brand span { color: var(--text-primary); }
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 24px;
     }
-
-    .brand span { color: var(--white); }
-
     .nav-links {
       display: flex;
       gap: 30px;
       font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-
-    .nav-links a {
-      color: var(--gray);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
+    .nav-links a { color: var(--text-secondary); text-decoration: none; transition: color 0.3s; }
     .nav-links a:hover { color: var(--gold); }
+
+    /* CONNECTION BADGE */
+    .conn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(34,197,94,0.12);
+      color: var(--success);
+      border: 1px solid rgba(34,197,94,0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .conn-badge.offline {
+      background: rgba(239,68,68,0.12);
+      color: var(--error);
+      border-color: rgba(239,68,68,0.3);
+    }
+    .conn-badge.demo {
+      background: rgba(245,158,11,0.12);
+      color: var(--warning);
+      border-color: rgba(245,158,11,0.3);
+    }
+    .conn-badge:hover { border-color: currentColor; }
+    .conn-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* INSTALL BANNER */
+    .install-banner {
+      position: fixed;
+      top: 60px; left: 0; right: 0;
+      z-index: 999;
+      background: linear-gradient(90deg, rgba(201,168,76,0.1), rgba(201,168,76,0.04));
+      border-bottom: 1px solid var(--border);
+      padding: 12px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      transition: transform 0.3s ease;
+    }
+    .install-banner.hidden { transform: translateY(-100%); }
+    .install-label { color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-size: 0.65rem; }
+    .install-cmd {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 4px;
+      color: var(--gold);
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 500px;
+    }
+    .install-cmd:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+    .install-cmd.copied { color: var(--success); border-color: var(--success); }
+    .install-close {
+      background: none; border: none; color: var(--text-muted); cursor: pointer;
+      font-size: 1rem; padding: 4px; line-height: 1;
+    }
+    .install-close:hover { color: var(--text-primary); }
 
     /* HERO */
     .hero {
@@ -81,20 +162,18 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 120px 20px 80px;
+      padding: 140px 20px 80px;
       position: relative;
     }
-
     .hero::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
       background:
-        radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 20%, rgba(255,69,0,0.06) 0%, transparent 50%);
+        radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,69,0,0.03) 0%, transparent 50%);
       pointer-events: none;
     }
-
     .eyebrow {
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
@@ -103,7 +182,6 @@
       color: var(--gold);
       margin-bottom: 24px;
     }
-
     h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(3rem, 8vw, 7rem);
@@ -111,32 +189,27 @@
       line-height: 1.0;
       margin-bottom: 30px;
       letter-spacing: -2px;
+      color: var(--text-primary);
     }
-
-    h1 em {
-      font-style: italic;
-      color: var(--gold);
-    }
-
+    h1 em { font-style: italic; color: var(--gold); }
     .hero-desc {
       max-width: 620px;
       font-size: 1.25rem;
-      color: var(--gray);
+      color: var(--text-secondary);
       margin-bottom: 50px;
     }
-
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       padding: 12px 28px;
-      border: 1px solid rgba(201,168,76,0.3);
+      border: 1px solid var(--border);
       border-radius: 100px;
       font-family: 'Space Mono', monospace;
       font-size: 0.75rem;
       color: var(--gold);
+      background: var(--cream-card);
     }
-
     .status-dot {
       width: 8px; height: 8px;
       border-radius: 50%;
@@ -145,22 +218,13 @@
       animation: pulse 2s infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
     /* SECTIONS */
     section {
       padding: 100px 40px;
       max-width: 1200px;
       margin: 0 auto;
     }
-
-    .section-header {
-      margin-bottom: 60px;
-    }
-
+    .section-header { margin-bottom: 60px; }
     .section-label {
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
@@ -169,14 +233,13 @@
       color: var(--gold);
       margin-bottom: 16px;
     }
-
     h2 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(2rem, 5vw, 3.5rem);
       font-weight: 500;
       line-height: 1.1;
+      color: var(--text-primary);
     }
-
     h2 em { font-style: italic; color: var(--gold); }
 
     /* AGENT GRID */
@@ -185,16 +248,16 @@
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 24px;
     }
-
     .agent-card {
-      background: var(--black-card);
-      border: 1px solid rgba(201,168,76,0.1);
+      background: var(--cream-card);
+      border: 1px solid var(--border);
       padding: 36px;
       transition: all 0.4s ease;
       position: relative;
       overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 2px 12px var(--shadow);
     }
-
     .agent-card::before {
       content: '';
       position: absolute;
@@ -204,43 +267,42 @@
       opacity: 0;
       transition: opacity 0.4s;
     }
-
     .agent-card:hover {
-      border-color: rgba(201,168,76,0.3);
+      border-color: var(--gold-dim);
       transform: translateY(-4px);
+      box-shadow: 0 8px 30px var(--shadow);
     }
-
     .agent-card:hover::before { opacity: 1; }
-
+    .agent-card.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 30px rgba(201,168,76,0.15);
+    }
     .agent-role {
       font-family: 'Space Mono', monospace;
       font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: var(--gray);
+      color: var(--text-muted);
       margin-bottom: 12px;
     }
-
     .agent-name {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.75rem;
       font-weight: 600;
       margin-bottom: 8px;
+      color: var(--text-primary);
     }
-
     .agent-model {
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
       color: var(--gold);
       margin-bottom: 20px;
     }
-
     .agent-desc {
       font-size: 0.95rem;
-      color: var(--gray);
+      color: var(--text-secondary);
       line-height: 1.5;
     }
-
     .agent-status {
       margin-top: 24px;
       display: flex;
@@ -249,23 +311,48 @@
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
     }
-
     .agent-status .dot {
       width: 6px; height: 6px;
       border-radius: 50%;
     }
-
     .dot.online { background: var(--success); box-shadow: 0 0 8px var(--success); }
     .dot.cloud { background: var(--warning); box-shadow: 0 0 8px var(--warning); }
+    .dot.offline { background: var(--error); box-shadow: 0 0 8px var(--error); }
+    .chat-hint {
+      margin-top: 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .agent-card:hover .chat-hint { opacity: 1; }
+
+    /* API KEY BADGE */
+    .api-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(201,168,76,0.08);
+      color: var(--gold);
+      border: 1px solid var(--border);
+    }
 
     /* MESH */
     .mesh-visual {
-      background: var(--black-soft);
-      border: 1px solid rgba(201,168,76,0.1);
+      background: var(--cream-card);
+      border: 1px solid var(--border);
       padding: 48px;
       margin-top: 40px;
+      box-shadow: 0 2px 12px var(--shadow);
     }
-
     .mesh-nodes {
       display: flex;
       justify-content: space-around;
@@ -273,11 +360,7 @@
       gap: 40px;
       margin-bottom: 40px;
     }
-
-    .mesh-node {
-      text-align: center;
-    }
-
+    .mesh-node { text-align: center; }
     .node-ring {
       width: 80px; height: 80px;
       border-radius: 50%;
@@ -288,7 +371,6 @@
       margin: 0 auto 16px;
       position: relative;
     }
-
     .node-ring::after {
       content: '';
       position: absolute;
@@ -297,34 +379,26 @@
       border: 1px solid rgba(201,168,76,0.2);
       animation: spin 8s linear infinite;
     }
-
     @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-
     .node-label {
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
       color: var(--gold);
       margin-bottom: 6px;
     }
-
-    .node-host {
-      font-size: 0.8rem;
-      color: var(--gray);
-    }
-
+    .node-host { font-size: 0.8rem; color: var(--text-secondary); }
     .mesh-info {
       text-align: center;
-      border-top: 1px solid rgba(201,168,76,0.1);
+      border-top: 1px solid var(--border);
       padding-top: 30px;
     }
-
     .mesh-strategy {
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
-      color: var(--gray);
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 2px;
     }
@@ -336,50 +410,43 @@
       gap: 20px;
       margin-top: 40px;
     }
-
     .revenue-card {
-      background: var(--black-card);
-      border: 1px solid rgba(201,168,76,0.1);
+      background: var(--cream-card);
+      border: 1px solid var(--border);
       padding: 32px;
       text-align: center;
+      box-shadow: 0 2px 12px var(--shadow);
     }
-
     .revenue-amount {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 2.5rem;
       color: var(--gold);
       letter-spacing: 2px;
     }
-
     .revenue-label {
       font-family: 'Space Mono', monospace;
       font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: var(--gray);
+      color: var(--text-muted);
       margin-top: 8px;
     }
-
     .revenue-total {
       grid-column: 1 / -1;
-      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
-      border: 1px solid rgba(201,168,76,0.3);
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+      border: 1px solid var(--border);
       padding: 40px;
       text-align: center;
       margin-top: 20px;
     }
-
-    .revenue-total .revenue-amount {
-      font-size: 3.5rem;
-    }
+    .revenue-total .revenue-amount { font-size: 3.5rem; }
 
     /* FOOTER */
     footer {
-      border-top: 1px solid rgba(201,168,76,0.15);
+      border-top: 1px solid var(--border);
       padding: 60px 40px;
       text-align: center;
     }
-
     .footer-brand {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 1.25rem;
@@ -387,33 +454,415 @@
       color: var(--gold);
       margin-bottom: 16px;
     }
+    .footer-copy { font-size: 0.85rem; color: var(--text-secondary); }
 
-    .footer-copy {
-      font-size: 0.85rem;
-      color: var(--gray);
+    /* ==================== TERMINAL PANEL ==================== */
+    .terminal-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1002;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--cream);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+      transition: all 0.3s ease;
     }
+    .terminal-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(201,168,76,0.4);
+    }
+    .terminal-toggle.open {
+      background: var(--cream-card);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .terminal-panel {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1001;
+      height: 0;
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      transition: height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .terminal-panel.open { height: 45vh; }
+    .terminal-panel.fullscreen { height: 100vh; z-index: 1003; }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: var(--black-soft);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+      flex-shrink: 0;
+    }
+    .terminal-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .terminal-controls {
+      display: flex;
+      gap: 8px;
+    }
+    .term-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .term-btn:hover { color: var(--cream); background: rgba(255,255,255,0.05); }
+
+    .terminal-output {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+    .term-line {
+      margin-bottom: 4px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .term-line.prompt { color: var(--gold); }
+    .term-line.output { color: var(--cream); }
+    .term-line.error { color: var(--error); }
+    .term-line.success { color: var(--success); }
+    .term-line.info { color: var(--info); }
+    .term-line.warning { color: var(--warning); }
+    .term-line.dim { color: var(--text-muted); }
+    .term-line .timestamp {
+      color: var(--text-muted);
+      margin-right: 8px;
+      font-size: 0.7rem;
+      opacity: 0.6;
+    }
+
+    .terminal-input-line {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      flex-shrink: 0;
+    }
+    .term-prompt {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-right: 8px;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--cream);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      caret-color: var(--gold);
+    }
+    .term-input::placeholder { color: var(--text-muted); opacity: 0.5; }
+
+    /* ==================== AGENT CHAT PANEL ==================== */
+    .chat-overlay {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      z-index: 1004;
+      width: 0;
+      background: var(--cream-card);
+      border-left: 1px solid var(--border);
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: -4px 0 30px var(--shadow);
+    }
+    .chat-overlay.open { width: 380px; }
+    @media (max-width: 768px) {
+      .chat-overlay.open { width: 100%; }
+    }
+
+    .chat-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chat-agent-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chat-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      background: var(--cream);
+    }
+    .chat-agent-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .chat-agent-role {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .chat-close {
+      background: none; border: none; color: var(--text-muted);
+      cursor: pointer; font-size: 1.5rem; padding: 4px;
+    }
+    .chat-close:hover { color: var(--text-primary); }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .chat-msg {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+    .chat-msg.agent {
+      align-self: flex-start;
+      background: var(--cream-dark);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .chat-msg .msg-time {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: block;
+    }
+    .chat-msg .msg-sender {
+      font-size: 0.65rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .chat-input-area {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input {
+      flex: 1;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--gold); }
+    .chat-send {
+      background: var(--gold);
+      color: var(--cream);
+      border: none;
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chat-send:hover { background: var(--gold-light); color: var(--text-primary); }
+
+    /* ==================== SETTINGS PANEL ==================== */
+    .settings-panel {
+      position: fixed;
+      top: 60px; right: 0; bottom: 0;
+      z-index: 1005;
+      width: 0;
+      background: var(--cream-card);
+      border-left: 1px solid var(--border);
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: -4px 0 30px var(--shadow);
+    }
+    .settings-panel.open { width: 420px; }
+    @media (max-width: 768px) {
+      .settings-panel.open { width: 100%; }
+    }
+    .settings-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .settings-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .settings-close {
+      background: none; border: none; color: var(--text-muted);
+      cursor: pointer; font-size: 1.5rem; padding: 4px;
+    }
+    .settings-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .setting-group {
+      margin-bottom: 24px;
+    }
+    .setting-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .setting-input {
+      width: 100%;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      outline: none;
+    }
+    .setting-input:focus { border-color: var(--gold); }
+    .setting-hint {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-family: 'Space Mono', monospace;
+    }
+    .setting-btn {
+      background: var(--gold);
+      color: var(--cream);
+      border: none;
+      border-radius: 4px;
+      padding: 10px 20px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+    .setting-btn:hover { background: var(--gold-light); color: var(--text-primary); }
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
-      nav { padding: 16px 20px; }
+      nav { padding: 12px 20px; }
       .nav-links { display: none; }
+      .conn-badge { font-size: 0.6rem; padding: 3px 8px; }
+      .install-banner { padding: 10px 20px; flex-wrap: wrap; }
+      .install-cmd { max-width: 250px; }
       section { padding: 60px 20px; }
       .mesh-nodes { flex-direction: column; align-items: center; }
+      .terminal-panel.open { height: 60vh; }
     }
+
+    /* OVERLAY BACKDROP */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1003;
+      background: rgba(26,24,20,0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .backdrop.show { opacity: 1; pointer-events: auto; }
   </style>
 </head>
 <body>
 
 <nav>
-  <div class="brand">Studex <span>Paperclip</span></div>
-  <div class="nav-links">
-    <a href="#agents">Agents</a>
-    <a href="#mesh">Mesh</a>
-    <a href="#revenue">Revenue</a>
+  <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">Studex <span>Paperclip</span></div>
+  <div class="nav-center">
+    <div class="nav-links">
+      <a href="#agents">Agents</a>
+      <a href="#mesh">Mesh</a>
+      <a href="#revenue">Revenue</a>
+    </div>
+    <div class="conn-badge" id="connBadge" onclick="toggleTerminal()">
+      <span class="conn-dot" id="connDot"></span>
+      <span id="connText">Checking...</span>
+    </div>
+    <button class="term-btn" onclick="openSettings()" title="Settings" style="margin-left:8px;color:var(--gold);">&#9881;</button>
   </div>
 </nav>
 
-<section class="hero">
+<div class="install-banner" id="installBanner">
+  <span class="install-label">Install</span>
+  <div class="install-cmd" id="installCmd" onclick="copyInstall()" title="Click to copy">
+    curl -fsSL https://studex-paperclip.vercel.app/install.sh | bash
+  </div>
+  <button class="install-close" onclick="hideInstall()">&times;</button>
+</div>
+
+<section class="hero" id="top">
   <div class="eyebrow">Multi-Agent Orchestration Mesh</div>
   <h1>Paperclip <em>Command</em></h1>
   <p class="hero-desc">
@@ -431,8 +880,8 @@
     <div class="section-label">The Team</div>
     <h2>Four Agents. <em>One Mission.</em></h2>
   </div>
-  <div class="agent-grid">
-    <div class="agent-card">
+  <div class="agent-grid" id="agentGrid">
+    <div class="agent-card" data-agent="hermes" onclick="openChat('hermes')">
       <div class="agent-role">CEO / Coordinator</div>
       <div class="agent-name">Hermes</div>
       <div class="agent-model">qwen2.5:1.5b · Ollama Local</div>
@@ -441,12 +890,13 @@
         and routes tasks across the mesh network.
       </div>
       <div class="agent-status">
-        <span class="dot online"></span>
-        <span>Active · localhost:3000</span>
+        <span class="dot online" id="hermes-dot"></span>
+        <span id="hermes-status">Active · localhost:3000</span>
       </div>
+      <div class="chat-hint">Click to chat</div>
     </div>
 
-    <div class="agent-card">
+    <div class="agent-card" data-agent="openclaw" onclick="openChat('openclaw')">
       <div class="agent-role">CMO / Marketing</div>
       <div class="agent-name">OpenClaw</div>
       <div class="agent-model">deepseek-v4-pro:cloud · SambaNova</div>
@@ -455,12 +905,14 @@
         Handles Blotato posting and Studex brand voice across all verticals.
       </div>
       <div class="agent-status">
-        <span class="dot cloud"></span>
-        <span>Cloud · windows-gpu node</span>
+        <span class="dot cloud" id="openclaw-dot"></span>
+        <span id="openclaw-status">Cloud · windows-gpu node</span>
       </div>
+      <div class="api-badge" id="openclaw-api-badge">OpenRouter API</div>
+      <div class="chat-hint">Click to chat</div>
     </div>
 
-    <div class="agent-card">
+    <div class="agent-card" data-agent="goose" onclick="openChat('goose')">
       <div class="agent-role">CTO / Development</div>
       <div class="agent-name">Goose</div>
       <div class="agent-model">kimi-k2.5:cloud · SambaNova</div>
@@ -469,12 +921,14 @@
         and maintains the Studex codebases across all projects.
       </div>
       <div class="agent-status">
-        <span class="dot cloud"></span>
-        <span>Cloud · windows-gpu node</span>
+        <span class="dot cloud" id="goose-dot"></span>
+        <span id="goose-status">Cloud · windows-gpu node</span>
       </div>
+      <div class="api-badge" id="goose-api-badge">SambaNova API</div>
+      <div class="chat-hint">Click to chat</div>
     </div>
 
-    <div class="agent-card">
+    <div class="agent-card" data-agent="cashclaw" onclick="openChat('cashclaw')">
       <div class="agent-role">CFO / Finance</div>
       <div class="agent-name">CashClaw</div>
       <div class="agent-model">minimax-m2:cloud · SambaNova</div>
@@ -483,9 +937,10 @@
         Tracks the R4M ZAR annual target across all Studex divisions.
       </div>
       <div class="agent-status">
-        <span class="dot cloud"></span>
-        <span>Cloud · windows-gpu node</span>
+        <span class="dot cloud" id="cashclaw-dot"></span>
+        <span id="cashclaw-status">Cloud · windows-gpu node</span>
       </div>
+      <div class="chat-hint">Click to chat</div>
     </div>
   </div>
 </section>
@@ -495,7 +950,7 @@
     <div class="section-label">Infrastructure</div>
     <h2>The <em>Mesh</em> Network</h2>
   </div>
-  <p style="max-width: 600px; color: var(--gray); font-size: 1.1rem; margin-bottom: 40px;">
+  <p style="max-width: 600px; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 40px;">
     Three nodes spanning Johannesburg, GPU compute, and cloud fallback.
     Intelligent routing based on latency, GPU memory, and queue depth.
   </p>
@@ -507,7 +962,7 @@
         </div>
         <div class="node-label">Mac Mini M4</div>
         <div class="node-host">localhost · Coordinator</div>
-        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--gray); margin-top: 8px;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--text-muted); margin-top: 8px;">
           qwen2.5 · phi4 · gemma3
         </div>
       </div>
@@ -517,7 +972,7 @@
         </div>
         <div class="node-label">Windows GPU</div>
         <div class="node-host">192.168.1.114 · Compute</div>
-        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--gray); margin-top: 8px;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--text-muted); margin-top: 8px;">
           deepseek · minimax · kimi
         </div>
       </div>
@@ -527,7 +982,7 @@
         </div>
         <div class="node-label">Cloud Fallback</div>
         <div class="node-host">cloud.ollama.com</div>
-        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--gray); margin-top: 8px;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--text-muted); margin-top: 8px;">
           All models · Overflow
         </div>
       </div>
@@ -544,26 +999,11 @@
     <h2>Revenue <em>Divisions</em></h2>
   </div>
   <div class="revenue-grid">
-    <div class="revenue-card">
-      <div class="revenue-amount">R1.2M</div>
-      <div class="revenue-label">Studex Meat</div>
-    </div>
-    <div class="revenue-card">
-      <div class="revenue-amount">R1.5M</div>
-      <div class="revenue-label">Global Markets</div>
-    </div>
-    <div class="revenue-card">
-      <div class="revenue-amount">R500K</div>
-      <div class="revenue-label">Studex Coffee</div>
-    </div>
-    <div class="revenue-card">
-      <div class="revenue-amount">R400K</div>
-      <div class="revenue-label">Studex Wheat</div>
-    </div>
-    <div class="revenue-card">
-      <div class="revenue-amount">R400K</div>
-      <div class="revenue-label">Animal Exchange</div>
-    </div>
+    <div class="revenue-card"><div class="revenue-amount">R1.2M</div><div class="revenue-label">Studex Meat</div></div>
+    <div class="revenue-card"><div class="revenue-amount">R1.5M</div><div class="revenue-label">Global Markets</div></div>
+    <div class="revenue-card"><div class="revenue-amount">R500K</div><div class="revenue-label">Studex Coffee</div></div>
+    <div class="revenue-card"><div class="revenue-amount">R400K</div><div class="revenue-label">Studex Wheat</div></div>
+    <div class="revenue-card"><div class="revenue-amount">R400K</div><div class="revenue-label">Animal Exchange</div></div>
     <div class="revenue-total">
       <div class="revenue-amount">R4,000,000</div>
       <div class="revenue-label">Total Annual Target · Deadline 2025-12-31</div>
@@ -579,5 +1019,491 @@
   </div>
 </footer>
 
+<!-- TERMINAL TOGGLE -->
+<button class="terminal-toggle" id="termToggle" onclick="toggleTerminal()" title="Toggle terminal (Ctrl+`)">&gt;_</button>
+
+<!-- TERMINAL PANEL -->
+<div class="terminal-panel" id="terminalPanel">
+  <div class="terminal-header">
+    <div class="terminal-title">Paperclip Command</div>
+    <div class="terminal-controls">
+      <button class="term-btn" onclick="clearTerminal()" title="Clear">clear</button>
+      <button class="term-btn" onclick="toggleFullscreen()" title="Fullscreen">[&nbsp;]</button>
+      <button class="term-btn" onclick="toggleTerminal()" title="Close">&#x2715;</button>
+    </div>
+  </div>
+  <div class="terminal-output" id="terminalOutput"></div>
+  <div class="terminal-input-line">
+    <span class="term-prompt">studex@paperclip:~$</span>
+    <input type="text" class="term-input" id="termInput" placeholder="Type /help for commands..." autocomplete="off" spellcheck="false">
+  </div>
+</div>
+
+<!-- CHAT OVERLAY -->
+<div class="chat-overlay" id="chatOverlay">
+  <div class="chat-header">
+    <div class="chat-agent-info">
+      <div class="chat-avatar" id="chatAvatar">H</div>
+      <div>
+        <div class="chat-agent-name" id="chatAgentName">Hermes</div>
+        <div class="chat-agent-role" id="chatAgentRole">CEO / Coordinator</div>
+      </div>
+    </div>
+    <button class="chat-close" onclick="closeChat()">&times;</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Send command..." autocomplete="off" spellcheck="false">
+    <button class="chat-send" onclick="sendChatMessage()">SEND</button>
+  </div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div class="settings-panel" id="settingsPanel">
+  <div class="settings-header">
+    <div class="settings-title">Dashboard Settings</div>
+    <button class="settings-close" onclick="closeSettings()">&times;</button>
+  </div>
+  <div class="settings-body">
+    <div class="setting-group">
+      <div class="setting-label">Paperclip Endpoint</div>
+      <input type="text" class="setting-input" id="settingEndpoint" value="http://127.0.0.1:3100/STUA/agents/ceo-2/dashboard">
+      <div class="setting-hint">Local Paperclip dashboard URL</div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label">Hermes WebSocket</div>
+      <input type="text" class="setting-input" id="settingWs" value="ws://localhost:3001">
+      <div class="setting-hint">Hermes mesh WebSocket endpoint</div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label">Hermes API</div>
+      <input type="text" class="setting-input" id="settingApi" value="http://localhost:3000/api/paperclip">
+      <div class="setting-hint">Hermes REST API endpoint</div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label">OpenClaw API Key (OpenRouter)</div>
+      <input type="password" class="setting-input" id="settingOpenclawKey" placeholder="sk-or-...">
+      <div class="setting-hint">OpenRouter / OpenClaw API key</div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label">Goose API Key (SambaNova)</div>
+      <input type="password" class="setting-input" id="settingGooseKey" placeholder="sk-...">
+      <div class="setting-hint">SambaNova / Goose API key</div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label">OpenClaw Docs URL</div>
+      <input type="text" class="setting-input" id="settingDocsUrl" value="https://docs.openclaw.ai/">
+      <div class="setting-hint">Agent documentation link</div>
+    </div>
+    <button class="setting-btn" onclick="saveSettings()">Save & Connect</button>
+  </div>
+</div>
+
+<!-- BACKDROP -->
+<div class="backdrop" id="backdrop" onclick="closeChat(); closeSettings();"></div>
+
+<script>
+/* ==================== DEFAULT CONFIG ==================== */
+const DEFAULT_CONFIG = {
+  endpoint: 'http://127.0.0.1:3100/STUA/agents/ceo-2/dashboard',
+  ws: 'ws://localhost:3001',
+  api: 'http://localhost:3000/api/paperclip',
+  openclawKey: '',
+  gooseKey: '',
+  docsUrl: 'https://docs.openclaw.ai/'
+};
+
+/* ==================== STATE ==================== */
+let config = { ...DEFAULT_CONFIG };
+let ws = null;
+let connState = 'checking';
+let currentChatAgent = null;
+let chatHistories = {};
+let commandHistory = [];
+let historyIndex = -1;
+let terminalOpen = false;
+
+/* ==================== AGENT CONFIG ==================== */
+const AGENTS = {
+  hermes:   { name: 'Hermes',    role: 'CEO / Coordinator', model: 'qwen2.5:1.5b',       status: 'Active',  host: 'localhost',       type: 'local',  api: 'Local Ollama' },
+  openclaw: { name: 'OpenClaw',  role: 'CMO / Marketing',   model: 'deepseek-v4-pro:cloud', status: 'Standby', host: 'windows-gpu',     type: 'cloud',  api: 'OpenRouter' },
+  goose:    { name: 'Goose',     role: 'CTO / Development', model: 'kimi-k2.5:cloud',       status: 'Standby', host: 'windows-gpu',     type: 'cloud',  api: 'SambaNova' },
+  cashclaw: { name: 'CashClaw',  role: 'CFO / Finance',     model: 'minimax-m2:cloud',    status: 'Standby', host: 'windows-gpu',     type: 'cloud',  api: 'SambaNova' }
+};
+const INSTALL_CMD = 'curl -fsSL https://studex-paperclip.vercel.app/install.sh | bash';
+
+/* ==================== SETTINGS ==================== */
+function loadSettings() {
+  try {
+    const saved = localStorage.getItem('paperclip-config');
+    if (saved) {
+      config = { ...config, ...JSON.parse(saved) };
+    }
+  } catch(e) {}
+  // Populate inputs
+  document.getElementById('settingEndpoint').value = config.endpoint;
+  document.getElementById('settingWs').value = config.ws;
+  document.getElementById('settingApi').value = config.api;
+  document.getElementById('settingOpenclawKey').value = config.openclawKey;
+  document.getElementById('settingGooseKey').value = config.gooseKey;
+  document.getElementById('settingDocsUrl').value = config.docsUrl;
+  // Update API badges
+  updateApiBadges();
+}
+
+function saveSettings() {
+  config.endpoint = document.getElementById('settingEndpoint').value.trim();
+  config.ws = document.getElementById('settingWs').value.trim();
+  config.api = document.getElementById('settingApi').value.trim();
+  config.openclawKey = document.getElementById('settingOpenclawKey').value.trim();
+  config.gooseKey = document.getElementById('settingGooseKey').value.trim();
+  config.docsUrl = document.getElementById('settingDocsUrl').value.trim();
+  localStorage.setItem('paperclip-config', JSON.stringify(config));
+  updateApiBadges();
+  closeSettings();
+  termPrint('Settings saved. Reconnecting...', 'success');
+  connectHermes();
+}
+
+function updateApiBadges() {
+  const oc = document.getElementById('openclaw-api-badge');
+  const go = document.getElementById('goose-api-badge');
+  if (oc) oc.textContent = config.openclawKey ? 'OpenRouter API ✓' : 'OpenRouter API — set key';
+  if (go) go.textContent = config.gooseKey ? 'SambaNova API ✓' : 'SambaNova API — set key';
+}
+
+function openSettings() {
+  document.getElementById('settingsPanel').classList.add('open');
+  document.getElementById('backdrop').classList.add('show');
+}
+function closeSettings() {
+  document.getElementById('settingsPanel').classList.remove('open');
+  if (!currentChatAgent) document.getElementById('backdrop').classList.remove('show');
+}
+
+/* ==================== HERMES CONNECTION ==================== */
+function connectHermes() {
+  updateConn('checking');
+  if (ws) { try { ws.close(); } catch(e) {} }
+  try {
+    ws = new WebSocket(config.ws);
+    ws.onopen = () => {
+      updateConn('online');
+      termPrint('Hermes mesh connected on ' + config.ws, 'success');
+      ws.send(JSON.stringify({ action: 'register', client: 'paperclip-dashboard', timestamp: Date.now() }));
+    };
+    ws.onmessage = (e) => {
+      try { handleWsMessage(JSON.parse(e.data)); }
+      catch(err) { termPrint('WS: ' + e.data, 'dim'); }
+    };
+    ws.onerror = () => { updateConn(window.location.hostname === 'localhost' ? 'offline' : 'demo'); };
+    ws.onclose = () => {
+      updateConn(window.location.hostname === 'localhost' ? 'offline' : 'demo');
+      if (window.location.hostname === 'localhost') setTimeout(connectHermes, 10000);
+    };
+  } catch(e) {
+    updateConn(window.location.hostname === 'localhost' ? 'offline' : 'demo');
+  }
+}
+
+function updateConn(state) {
+  connState = state;
+  const badge = document.getElementById('connBadge');
+  const dot = document.getElementById('connDot');
+  const text = document.getElementById('connText');
+  badge.classList.remove('online','offline','demo');
+  if (state === 'online') { badge.classList.add('online'); text.textContent = 'Bridge Online'; }
+  else if (state === 'offline') { badge.classList.add('offline'); text.textContent = 'Bridge Offline'; }
+  else if (state === 'demo') { badge.classList.add('demo'); text.textContent = 'Demo Mode'; }
+  else { text.textContent = 'Checking...'; }
+}
+
+function handleWsMessage(data) {
+  if (data.agent && data.message) {
+    addChatMessage(data.agent, data.message, 'agent');
+    termPrint(`[${AGENTS[data.agent]?.name || data.agent}] ${data.message}`, 'info');
+  }
+  if (data.type === 'status' && data.agent) updateAgentStatus(data.agent, data.status);
+}
+
+function updateAgentStatus(agentId, status) {
+  const el = document.getElementById(agentId + '-status');
+  const dot = document.getElementById(agentId + '-dot');
+  if (el) el.textContent = status;
+  if (dot) dot.className = 'dot ' + (status.toLowerCase().includes('active') ? 'online' : status.toLowerCase().includes('standby') ? 'cloud' : 'offline');
+}
+
+/* ==================== TERMINAL ==================== */
+function toggleTerminal() {
+  terminalOpen = !terminalOpen;
+  const panel = document.getElementById('terminalPanel');
+  const btn = document.getElementById('termToggle');
+  panel.classList.toggle('open', terminalOpen);
+  btn.classList.toggle('open', terminalOpen);
+  if (terminalOpen) setTimeout(() => document.getElementById('termInput').focus(), 350);
+}
+function toggleFullscreen() { document.getElementById('terminalPanel').classList.toggle('fullscreen'); }
+function clearTerminal() { document.getElementById('terminalOutput').innerHTML = ''; }
+
+function termPrint(text, type='output') {
+  const out = document.getElementById('terminalOutput');
+  const line = document.createElement('div');
+  line.className = 'term-line ' + type;
+  const ts = new Date().toLocaleTimeString('en-US',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  line.innerHTML = '<span class="timestamp">' + ts + '</span>' + escapeHtml(text);
+  out.appendChild(line);
+  out.scrollTop = out.scrollHeight;
+}
+function escapeHtml(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function runCommand(raw) {
+  const cmd = raw.trim();
+  if (!cmd) return;
+  commandHistory.push(cmd);
+  historyIndex = commandHistory.length;
+  termPrint('studex@paperclip:~$ ' + cmd, 'prompt');
+  const parts = cmd.split(/\s+/);
+  const base = parts[0].toLowerCase();
+
+  switch(base) {
+    case '/help': case 'help':
+      termPrint('Available commands:', 'success');
+      termPrint('  /status           — Hermes bridge status', 'dim');
+      termPrint('  /agents           — List all agents', 'dim');
+      termPrint('  /mesh             — Mesh network nodes', 'dim');
+      termPrint('  /task <agent> <cmd> — Send task to agent', 'dim');
+      termPrint('  /chat <agent>     — Open agent chat', 'dim');
+      termPrint('  /revenue          — Revenue targets', 'dim');
+      termPrint('  /install          — Install instructions', 'dim');
+      termPrint('  /settings         — Open settings panel', 'dim');
+      termPrint('  /connect          — Retry Hermes connection', 'dim');
+      termPrint('  /clear            — Clear terminal', 'dim');
+      break;
+
+    case '/status': case 'status':
+      termPrint('Hermes Bridge Status', 'success');
+      termPrint('  Connection: ' + connState, connState==='online'?'success':connState==='offline'?'error':'warning');
+      termPrint('  WebSocket:  ' + config.ws, 'dim');
+      termPrint('  API:        ' + config.api, 'dim');
+      termPrint('  Paperclip:  ' + config.endpoint, 'dim');
+      termPrint('  Mode:       ' + (window.location.hostname==='localhost'?'Local':'Remote (demo)'), 'dim');
+      if (connState !== 'online') termPrint('  To connect: ' + INSTALL_CMD, 'warning');
+      break;
+
+    case '/agents': case 'agents':
+      termPrint('Agent Registry', 'success');
+      Object.entries(AGENTS).forEach(([id,a]) => {
+        const st = a.type==='local'?'online':'cloud';
+        termPrint('  ' + pad(a.name,10) + '  ' + pad(a.role,18) + '  ' + a.model + '  [' + st + ']', st==='online'?'success':'warning');
+      });
+      break;
+
+    case '/mesh': case 'mesh':
+      termPrint('Mesh Network Nodes', 'success');
+      termPrint('  mac-mini-m4    localhost       Coordinator  qwen2.5, phi4, gemma3', 'dim');
+      termPrint('  windows-gpu    192.168.1.114   Compute      deepseek, minimax, kimi', 'dim');
+      termPrint('  ollama-cloud   cloud.ollama.com  Fallback   all models', 'dim');
+      termPrint('  Routing: latency · gpu_memory · queue_depth · availability', 'dim');
+      break;
+
+    case '/task': case 'task':
+      if (parts.length < 3) { termPrint('Usage: /task <agent> <command>', 'error'); break; }
+      const tAgent = parts[1];
+      const tCmd = parts.slice(2).join(' ');
+      if (!AGENTS[tAgent]) { termPrint('Unknown agent: ' + tAgent, 'error'); break; }
+      if (connState === 'online' && ws) {
+        ws.send(JSON.stringify({ action:'task', agent:tAgent, command:tCmd, timestamp:Date.now() }));
+        termPrint('Task sent to ' + AGENTS[tAgent].name + ': ' + tCmd, 'success');
+      } else {
+        termPrint('[Demo] Would send to ' + AGENTS[tAgent].name + ': ' + tCmd, 'warning');
+        setTimeout(() => {
+          const mock = generateMockResponse(tAgent, tCmd);
+          termPrint('[' + AGENTS[tAgent].name + '] ' + mock, 'info');
+          if (currentChatAgent === tAgent) addChatMessage(tAgent, mock, 'agent');
+        }, 800 + Math.random()*1200);
+      }
+      break;
+
+    case '/chat': case 'chat':
+      if (parts[1] && AGENTS[parts[1]]) openChat(parts[1]);
+      else termPrint('Usage: /chat <agent>    (hermes, openclaw, goose, cashclaw)', 'error');
+      break;
+
+    case '/revenue': case 'revenue':
+      termPrint('2025 Revenue Targets (ZAR)', 'success');
+      termPrint('  Studex Meat        R1,200,000', 'dim');
+      termPrint('  Global Markets     R1,500,000', 'dim');
+      termPrint('  Studex Coffee        R500,000', 'dim');
+      termPrint('  Studex Wheat         R400,000', 'dim');
+      termPrint('  Animal Exchange      R400,000', 'dim');
+      termPrint('  ——————————————————————————————', 'dim');
+      termPrint('  TOTAL              R4,000,000', 'success');
+      termPrint('  Deadline: 2025-12-31', 'dim');
+      break;
+
+    case '/install': case 'install':
+      termPrint('Local Bridge Installation', 'success');
+      termPrint('Run this in your terminal:', 'dim');
+      termPrint(INSTALL_CMD, 'warning');
+      termPrint('', 'dim');
+      termPrint('Paperclip dashboard: ' + config.endpoint, 'dim');
+      termPrint('Requirements:', 'dim');
+      termPrint('  · Ollama running on localhost:11434', 'dim');
+      termPrint('  · Hermes CEO on localhost:3000', 'dim');
+      termPrint('  · Paperclip on ' + config.endpoint, 'dim');
+      break;
+
+    case '/settings': case 'settings':
+      openSettings();
+      termPrint('Settings panel opened.', 'success');
+      break;
+
+    case '/connect': case 'connect':
+      termPrint('Retrying Hermes connection...', 'info');
+      connectHermes();
+      break;
+
+    case '/clear': case 'clear':
+      clearTerminal();
+      break;
+
+    default:
+      if (cmd.startsWith('/')) {
+        termPrint('Unknown command: ' + base, 'error');
+        termPrint('Type /help for available commands.', 'dim');
+      } else {
+        const target = currentChatAgent || 'hermes';
+        if (connState === 'online' && ws) {
+          ws.send(JSON.stringify({ action:'chat', agent:target, message:cmd, timestamp:Date.now() }));
+        }
+        termPrint('[You → ' + AGENTS[target].name + '] ' + cmd, 'output');
+        addChatMessage(target, cmd, 'user');
+        setTimeout(() => {
+          const mock = generateMockResponse(target, cmd);
+          termPrint('[' + AGENTS[target].name + '] ' + mock, 'info');
+          addChatMessage(target, mock, 'agent');
+        }, 1000 + Math.random()*1000);
+      }
+  }
+}
+
+function generateMockResponse(agentId, input) {
+  const lowered = input.toLowerCase();
+  if (lowered.includes('revenue') || lowered.includes('money') || lowered.includes('target'))
+    return 'Current tracking: R2.1M YTD (52% of R4M target). Studex Meat leading at R680K. On pace for Q3.';
+  if (lowered.includes('deploy') || lowered.includes('vercel') || lowered.includes('push'))
+    return 'Deployment queue: 2 pending. Last successful: MiroFish frontend (vercel) 11 min ago. No failures.';
+  if (lowered.includes('content') || lowered.includes('post') || lowered.includes('blotato'))
+    return 'Content calendar: 4 posts scheduled this week. Naledi (WhatsApp) queue: 12 msgs. Instagram (Amara): 3 reels ready.';
+  if (lowered.includes('status') || lowered.includes('health') || lowered.includes('mesh'))
+    return 'Mesh healthy. mac-mini: 4 models loaded. windows-gpu: 3 cloud models active. Queue depth: low. No alerts.';
+  if (lowered.includes('task') || lowered.includes('work') || lowered.includes('job'))
+    return 'RALF loop running. OpenClaw: content review. Goose: code review. CashClaw: weekly forecast. All on schedule.';
+  return 'Acknowledged. Routing to appropriate sub-agent for detailed response. Standby...';
+}
+
+function pad(s, n) { return (s+' '.repeat(n)).slice(0,n); }
+
+/* ==================== CHAT ==================== */
+function openChat(agentId) {
+  if (!AGENTS[agentId]) return;
+  currentChatAgent = agentId;
+  const overlay = document.getElementById('chatOverlay');
+  const backdrop = document.getElementById('backdrop');
+  const a = AGENTS[agentId];
+  document.getElementById('chatAvatar').textContent = a.name[0];
+  document.getElementById('chatAgentName').textContent = a.name;
+  document.getElementById('chatAgentRole').textContent = a.role;
+  overlay.classList.add('open');
+  backdrop.classList.add('show');
+  renderChatMessages(agentId);
+  setTimeout(() => document.getElementById('chatInput').focus(), 350);
+  document.querySelectorAll('.agent-card').forEach(c => c.classList.remove('active'));
+  document.querySelector('.agent-card[data-agent="'+agentId+'"]')?.classList.add('active');
+}
+
+function closeChat() {
+  document.getElementById('chatOverlay').classList.remove('open');
+  if (!document.getElementById('settingsPanel').classList.contains('open')) {
+    document.getElementById('backdrop').classList.remove('show');
+  }
+  document.querySelectorAll('.agent-card').forEach(c => c.classList.remove('active'));
+  currentChatAgent = null;
+}
+
+function addChatMessage(agentId, text, sender) {
+  if (!chatHistories[agentId]) chatHistories[agentId] = [];
+  chatHistories[agentId].push({ text, sender, time: new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}) });
+  if (currentChatAgent === agentId) renderChatMessages(agentId);
+}
+
+function renderChatMessages(agentId) {
+  const container = document.getElementById('chatMessages');
+  const hist = chatHistories[agentId] || [];
+  container.innerHTML = hist.map(m => {
+    const senderName = m.sender === 'user' ? 'You' : (AGENTS[agentId]?.name || 'Agent');
+    return '<div class="chat-msg ' + m.sender + '"><span class="msg-sender">' + senderName + '</span>' + escapeHtml(m.text) + '<span class="msg-time">' + m.time + '</span></div>';
+  }).join('');
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendChatMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || !currentChatAgent) return;
+  addChatMessage(currentChatAgent, text, 'user');
+  input.value = '';
+  termPrint('[You → ' + AGENTS[currentChatAgent].name + '] ' + text, 'output');
+  if (connState === 'online' && ws) {
+    ws.send(JSON.stringify({ action:'chat', agent:currentChatAgent, message:text, timestamp:Date.now() }));
+  } else {
+    setTimeout(() => {
+      const mock = generateMockResponse(currentChatAgent, text);
+      addChatMessage(currentChatAgent, mock, 'agent');
+      termPrint('[' + AGENTS[currentChatAgent].name + '] ' + mock, 'info');
+    }, 1000 + Math.random()*800);
+  }
+}
+
+/* ==================== INSTALL BANNER ==================== */
+function copyInstall() {
+  navigator.clipboard.writeText(INSTALL_CMD).then(() => {
+    const el = document.getElementById('installCmd');
+    el.classList.add('copied');
+    el.textContent = 'Copied to clipboard!';
+    setTimeout(() => { el.classList.remove('copied'); el.textContent = INSTALL_CMD; }, 2000);
+  });
+}
+function hideInstall() { document.getElementById('installBanner').classList.add('hidden'); }
+
+/* ==================== EVENT LISTENERS ==================== */
+document.getElementById('termInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { runCommand(e.target.value); e.target.value = ''; }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); if (historyIndex > 0) { historyIndex--; e.target.value = commandHistory[historyIndex]; } }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); if (historyIndex < commandHistory.length - 1) { historyIndex++; e.target.value = commandHistory[historyIndex]; } else { historyIndex = commandHistory.length; e.target.value = ''; } }
+  else if (e.key === 'Escape') { toggleTerminal(); }
+});
+
+document.getElementById('chatInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') sendChatMessage();
+  if (e.key === 'Escape') closeChat();
+});
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === '`') { e.preventDefault(); toggleTerminal(); }
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); if (!terminalOpen) toggleTerminal(); setTimeout(() => document.getElementById('termInput').focus(), 350); }
+});
+
+/* ==================== INIT ==================== */
+window.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  connectHermes();
+  setTimeout(() => {
+    termPrint('Studex Paperclip Command v2.0', 'success');
+    termPrint('Type /help for available commands. Click any agent card to chat.', 'dim');
+    if (connState !== 'online') termPrint('Hermes bridge not detected. Run /install to connect locally.', 'warning');
+  }, 500);
+});
+</script>
 </body>
 </html>
