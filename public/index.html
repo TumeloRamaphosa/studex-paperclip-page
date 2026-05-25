@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studex Paperclip — Agent Orchestration Mesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D5A3;
+      --black: #0A0A0A;
+      --black-soft: #111111;
+      --black-card: #141414;
+      --white: #F5F0E8;
+      --gray: #8A8279;
+      --gray-dark: #4A453D;
+      --accent: #FF4500;
+      --success: #22C55E;
+      --warning: #F59E0B;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,10,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .brand span { color: var(--white); }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 20px 80px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,69,0,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 500;
+      line-height: 1.0;
+      margin-bottom: 30px;
+      letter-spacing: -2px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      max-width: 620px;
+      font-size: 1.25rem;
+      color: var(--gray);
+      margin-bottom: 50px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 100px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--gold);
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 12px var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 60px;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    h2 em { font-style: italic; color: var(--gold); }
+
+    /* AGENT GRID */
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .agent-card {
+      background: var(--black-card);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 36px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .agent-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .agent-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-4px);
+    }
+
+    .agent-card:hover::before { opacity: 1; }
+
+    .agent-role {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+
+    .agent-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .agent-model {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .agent-desc {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .agent-status {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+    }
+
+    .agent-status .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+    }
+
+    .dot.online { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .dot.cloud { background: var(--warning); box-shadow: 0 0 8px var(--warning); }
+
+    /* MESH */
+    .mesh-visual {
+      background: var(--black-soft);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 48px;
+      margin-top: 40px;
+    }
+
+    .mesh-nodes {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .mesh-node {
+      text-align: center;
+    }
+
+    .node-ring {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      position: relative;
+    }
+
+    .node-ring::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.2);
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .node-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .node-host {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .mesh-info {
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding-top: 30px;
+    }
+
+    .mesh-strategy {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* REVENUE */
+    .revenue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .revenue-card {
+      background: var(--black-card);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 32px;
+      text-align: center;
+    }
+
+    .revenue-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .revenue-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gray);
+      margin-top: 8px;
+    }
+
+    .revenue-total {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 40px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .revenue-total .revenue-amount {
+      font-size: 3.5rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .mesh-nodes { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Studex <span>Paperclip</span></div>
+  <div class="nav-links">
+    <a href="#agents">Agents</a>
+    <a href="#mesh">Mesh</a>
+    <a href="#revenue">Revenue</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Multi-Agent Orchestration Mesh</div>
+  <h1>Paperclip <em>Command</em></h1>
+  <p class="hero-desc">
+    The Studex Group's autonomous agent network. Hermes coordinates. Four specialist agents execute.
+    A private mesh bridging local Ollama models and cloud inference across two continents.
+  </p>
+  <div class="status-pill">
+    <span class="status-dot"></span>
+    Hermes CEO Bridge — Online
+  </div>
+</section>
+
+<section id="agents">
+  <div class="section-header">
+    <div class="section-label">The Team</div>
+    <h2>Four Agents. <em>One Mission.</em></h2>
+  </div>
+  <div class="agent-grid">
+    <div class="agent-card">
+      <div class="agent-role">CEO / Coordinator</div>
+      <div class="agent-name">Hermes</div>
+      <div class="agent-model">qwen2.5:1.5b · Ollama Local</div>
+      <div class="agent-desc">
+        Bridge coordinator between Paperclip and external systems. Runs the Langraph workflow engine
+        and routes tasks across the mesh network.
+      </div>
+      <div class="agent-status">
+        <span class="dot online"></span>
+        <span>Active · localhost:3000</span>
+      </div>
+    </div>
+
+    <div class="agent-card">
+      <div class="agent-role">CMO / Marketing</div>
+      <div class="agent-name">OpenClaw</div>
+      <div class="agent-model">deepseek-v4-pro:cloud · SambaNova</div>
+      <div class="agent-desc">
+        Content strategy, brand positioning, and multi-platform campaign orchestration.
+        Handles Blotato posting and Studex brand voice across all verticals.
+      </div>
+      <div class="agent-status">
+        <span class="dot cloud"></span>
+        <span>Cloud · windows-gpu node</span>
+      </div>
+    </div>
+
+    <div class="agent-card">
+      <div class="agent-role">CTO / Development</div>
+      <div class="agent-name">Goose</div>
+      <div class="agent-model">kimi-k2.5:cloud · SambaNova</div>
+      <div class="agent-desc">
+        Full-stack engineering agent. Deploys to Vercel, manages Railway backends,
+        and maintains the Studex codebases across all projects.
+      </div>
+      <div class="agent-status">
+        <span class="dot cloud"></span>
+        <span>Cloud · windows-gpu node</span>
+      </div>
+    </div>
+
+    <div class="agent-card">
+      <div class="agent-role">CFO / Finance</div>
+      <div class="agent-name">CashClaw</div>
+      <div class="agent-model">minimax-m2:cloud · SambaNova</div>
+      <div class="agent-desc">
+        Revenue tracking, financial forecasting, and deal-flow analysis.
+        Tracks the R4M ZAR annual target across all Studex divisions.
+      </div>
+      <div class="agent-status">
+        <span class="dot cloud"></span>
+        <span>Cloud · windows-gpu node</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mesh">
+  <div class="section-header">
+    <div class="section-label">Infrastructure</div>
+    <h2>The <em>Mesh</em> Network</h2>
+  </div>
+  <p style="max-width: 600px; color: var(--gray); font-size: 1.1rem; margin-bottom: 40px;">
+    Three nodes spanning Johannesburg, GPU compute, and cloud fallback.
+    Intelligent routing based on latency, GPU memory, and queue depth.
+  </p>
+  <div class="mesh-visual">
+    <div class="mesh-nodes">
+      <div class="mesh-node">
+        <div class="node-ring">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="node-label">Mac Mini M4</div>
+        <div class="node-host">localhost · Coordinator</div>
+        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--gray); margin-top: 8px;">
+          qwen2.5 · phi4 · gemma3
+        </div>
+      </div>
+      <div class="mesh-node">
+        <div class="node-ring">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="node-label">Windows GPU</div>
+        <div class="node-host">192.168.1.114 · Compute</div>
+        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--gray); margin-top: 8px;">
+          deepseek · minimax · kimi
+        </div>
+      </div>
+      <div class="mesh-node">
+        <div class="node-ring">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        </div>
+        <div class="node-label">Cloud Fallback</div>
+        <div class="node-host">cloud.ollama.com</div>
+        <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--gray); margin-top: 8px;">
+          All models · Overflow
+        </div>
+      </div>
+    </div>
+    <div class="mesh-info">
+      <div class="mesh-strategy">Routing Strategy: Latency · GPU Memory · Queue Depth · Availability</div>
+    </div>
+  </div>
+</section>
+
+<section id="revenue">
+  <div class="section-header">
+    <div class="section-label">2025 Target</div>
+    <h2>Revenue <em>Divisions</em></h2>
+  </div>
+  <div class="revenue-grid">
+    <div class="revenue-card">
+      <div class="revenue-amount">R1.2M</div>
+      <div class="revenue-label">Studex Meat</div>
+    </div>
+    <div class="revenue-card">
+      <div class="revenue-amount">R1.5M</div>
+      <div class="revenue-label">Global Markets</div>
+    </div>
+    <div class="revenue-card">
+      <div class="revenue-amount">R500K</div>
+      <div class="revenue-label">Studex Coffee</div>
+    </div>
+    <div class="revenue-card">
+      <div class="revenue-amount">R400K</div>
+      <div class="revenue-label">Studex Wheat</div>
+    </div>
+    <div class="revenue-card">
+      <div class="revenue-amount">R400K</div>
+      <div class="revenue-label">Animal Exchange</div>
+    </div>
+    <div class="revenue-total">
+      <div class="revenue-amount">R4,000,000</div>
+      <div class="revenue-label">Total Annual Target · Deadline 2025-12-31</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Studex Group</div>
+  <div class="footer-copy">
+    Johannesburg, South Africa · SAST (UTC+2)<br>
+    Hermes Bridge Active · Paperclip Mesh Online
+  </div>
+</footer>
+
+</body>
+</html>
